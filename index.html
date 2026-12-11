@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한권 | 원고를 넣으면 책 한 권</title>
+<meta name="description" content="한글, 워드, 파워포인트, 메모장 원고를 올리면 판형과 여백, 차례, 표지까지 자동으로 편집해 인쇄용 PDF와 전자책으로 만들어 줍니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/app.css?v=7">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#" id="logo"><span class="mark">한권</span><span class="tag">원고를 넣으면 책 한 권</span></a>
+  <nav class="steps" id="steps" hidden>
+    <button data-step="1"><i>1</i>원고</button>
+    <button data-step="2"><i>2</i>내지 디자인</button>
+    <button data-step="3"><i>3</i>책 정보</button>
+    <button data-step="4"><i>4</i>표지</button>
+    <button data-step="5"><i>5</i>내보내기</button>
+  </nav>
+  <div class="top-right">
+    <span class="saved" id="saved"></span>
+    <button class="ghost" id="btn-new" hidden>새 책 시작</button>
+  </div>
+</header>
+
+<!-- 시작 화면 -->
+<main id="start">
+  <section class="hero">
+    <p class="eyebrow">자동 책 편집</p>
+    <h1>원고를 넣으면,<br>책 한 권이 됩니다.</h1>
+    <p class="lead">한글, 워드, 파워포인트, 메모장으로 쓴 원고를 그대로 올리세요.<br>판형과 여백, 쪽번호, 차례, 표지까지 책의 꼴로 편집해 인쇄용 PDF와 전자책으로 만들어 드립니다.</p>
+
+    <div class="drop" id="drop">
+      <div class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9c5-2 11-2 16 1v29c-5-3-11-3-16-1z"/><path d="M40 9c-5-2-11-2-16 1v29c5-3 11-3 16-1z"/></svg>
+      </div>
+      <p class="drop-title">원고 파일을 여기에 끌어다 놓으세요</p>
+      <p class="drop-sub">여러 파일을 한꺼번에 넣으면 파일 하나가 한 장(章)이 됩니다</p>
+      <div class="drop-actions">
+        <button class="primary" id="btn-pick">파일 고르기</button>
+        <button class="line" id="btn-paste">글 붙여넣기</button>
+        <button class="line" id="btn-sample">샘플 원고로 보기</button>
+      </div>
+      <div class="chips"><span>hwp</span><span>hwpx</span><span>doc</span><span>docx</span><span>ppt</span><span>pptx</span><span>txt</span><span>md</span></div>
+    </div>
+    <button class="resume" id="btn-resume" hidden></button>
+  </section>
+
+  <section class="features">
+    <div><h3>원고는 내 컴퓨터 안에서만</h3><p>파일을 서버로 보내지 않고 브라우저 안에서 읽고 편집합니다. 아직 세상에 내놓지 않은 원고도 안심하고 넣을 수 있습니다.</p></div>
+    <div><h3>고르기만 하면 되는 내지 디자인</h3><p>에세이, 소설, 시집, 실용서, 인문서. 다섯 가지 판면 가운데 고르면 글꼴과 여백, 장 표제, 면주가 한꺼번에 맞춰집니다.</p></div>
+    <div><h3>인쇄소에 바로 보내는 파일</h3><p>판형에 꼭 맞는 내지 PDF, 책등 두께까지 계산한 표지 펼침면, 서점 등록용 전자책(EPUB)을 내려받습니다.</p></div>
+  </section>
+
+  <section class="how">
+    <h2>세 걸음이면 됩니다</h2>
+    <ol>
+      <li><b>원고 넣기</b><span>파일을 올리면 장 제목과 문단을 알아서 나눕니다.</span></li>
+      <li><b>디자인 고르기</b><span>내지와 표지를 고르고, 오른쪽 미리보기로 실제 쪽 모양을 확인합니다.</span></li>
+      <li><b>내려받기</b><span>내지 PDF, 표지 PDF, 전자책 파일을 받아 인쇄하거나 서점에 등록합니다.</span></li>
+    </ol>
+  </section>
+  <footer class="foot">한권 시험판 · 이 사이트에서 만든 책의 저작권은 모두 글쓴이에게 있습니다.</footer>
+</main>
+
+<!-- 작업 화면 -->
+<main id="work" hidden>
+  <aside class="panel" id="panel">
+    <section data-panel="1">
+      <div class="panel-head">
+        <h2>원고</h2>
+        <div class="row gap">
+          <button class="line small" id="btn-add">파일 더 넣기</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="edbar" id="edbar">
+        <button data-ins="# " title="줄 맨 앞에 넣으면 새 장이 시작됩니다">장 제목</button>
+        <button data-ins="## ">소제목</button>
+        <button data-line="***">장면 전환</button>
+        <button data-line="===">쪽 나눔</button>
+        <button data-wrap="**">굵게</button>
+        <button data-fn="1">각주</button>
+        <button data-img="1">그림</button>
+      </div>
+      <textarea id="editor" spellcheck="false" placeholder="여기에 원고를 붙여넣거나 직접 쓰세요.&#10;&#10;# 장 제목&#10;한 줄이 한 문단입니다."></textarea>
+      <details class="help">
+        <summary>원고 표기 안내</summary>
+        <ul>
+          <li><code># 제목</code> 새 장 (새 쪽에서 시작)</li>
+          <li><code>## 제목</code> 소제목, <code>### 제목</code> 작은 제목</li>
+          <li>한 줄 = 한 문단, 빈 줄 = 한 줄 띄움</li>
+          <li><code>***</code> 장면 전환, <code>===</code> 쪽 나눔</li>
+          <li><code>&gt; 글</code> 인용문, <code>**굵게**</code>, <code>*기울임*</code></li>
+          <li><code>&gt;&gt; 글</code> 집필 메모 (회색 상자, 내지 디자인에서 한 번에 숨길 수 있음)</li>
+          <li><code>1부 …</code> 장 아래 <code>## 1장 …</code> 이면 부와 장으로 나눔</li>
+          <li><code>^[각주 내용]</code> 쪽 아래 각주</li>
+          <li><code>| 칸 | 칸 |</code> 표</li>
+        </ul>
+      </details>
+    </section>
+
+    <section data-panel="2" hidden>
+      <div class="panel-head"><h2>내지 디자인</h2></div>
+      <div class="cards" id="tpl-cards"></div>
+      <div class="form" id="form-layout"></div>
+      <details class="adv"><summary>세부 조정</summary><div class="form" id="form-adv"></div></details>
+    </section>
+
+    <section data-panel="3" hidden>
+      <div class="panel-head"><h2>책 정보</h2></div>
+      <div class="form" id="form-meta"></div>
+      <h3 class="sub">앞붙이 쪽</h3>
+      <div class="form" id="form-front"></div>
+    </section>
+
+    <section data-panel="4" hidden>
+      <div class="panel-head"><h2>표지</h2></div>
+      <div class="cards cover-cards" id="cover-cards"></div>
+      <h3 class="sub">색</h3>
+      <div class="palettes" id="palettes"></div>
+      <div class="form" id="form-cover"></div>
+      <h3 class="sub">글자 위치와 크기</h3>
+      <p class="hint">미리보기에서 글자를 마우스로 끌어 옮길 수 있습니다. 방향키는 0.5mm씩(Shift와 함께 2mm), Shift를 누른 채 끌면 한 방향으로만 움직입니다.</p>
+      <div class="form" id="form-move"></div>
+      <p class="note" id="spine-note"></p>
+    </section>
+
+    <section data-panel="5" hidden>
+      <div class="panel-head"><h2>내보내기</h2></div>
+      <div class="summary" id="summary"></div>
+      <div class="exports">
+        <button class="primary block" id="ex-book">내지 PDF 저장</button>
+        <button class="primary block" id="ex-cover">표지 PDF 저장</button>
+        <button class="line block" id="ex-epub">전자책(EPUB) 저장</button>
+        <button class="line block" id="ex-txt">정리된 원고(txt) 저장</button>
+      </div>
+      <div class="form" id="form-export"></div>
+      <div class="note">
+        <b>PDF 저장 방법</b><br>
+        버튼을 누르면 인쇄 창이 열립니다. 대상을 <b>PDF로 저장</b>으로, 여백은 <b>기본값(또는 없음)</b>, <b>배경 그래픽</b>을 켠 뒤 저장하세요. 종이 크기는 판형에 맞게 자동으로 잡힙니다.
+      </div>
+      <h3 class="sub">작업 파일</h3>
+      <div class="row gap">
+        <button class="line small" id="ex-project">작업 파일 저장</button>
+        <button class="line small" id="im-project">작업 파일 불러오기</button>
+      </div>
+    </section>
+  </aside>
+
+  <div class="stage">
+    <div class="stage-bar">
+      <div class="status" id="status">미리보기 준비 중</div>
+      <div class="row gap" id="book-tools">
+        <div class="seg" id="view-seg"><button data-view="spread" class="on">펼침</button><button data-view="single">한 쪽</button></div>
+        <div class="seg"><button id="zoom-out" aria-label="작게">−</button><button id="zoom-fit">맞춤</button><button id="zoom-in" aria-label="크게">+</button></div>
+        <label class="goto">쪽 <input type="number" id="goto" min="1" value="1"></label>
+      </div>
+      <div class="row gap" id="cover-tools" hidden>
+        <div class="seg" id="cover-seg"><button data-cview="spread" class="on">펼침면</button><button data-cview="front">앞표지</button></div>
+        <label class="check"><input type="checkbox" id="guides" checked> 재단선 보기</label>
+      </div>
+    </div>
+    <div class="frames" id="frames">
+      <iframe id="book-frame" title="내지 미리보기"></iframe>
+      <iframe id="cover-frame" title="표지 미리보기"></iframe>
+      <div class="busy" id="busy"><div class="spinner"></div><span id="busy-text">조판하는 중</span></div>
+    </div>
+  </div>
+</main>
+
+<input type="file" id="file" multiple hidden accept=".hwp,.hwpx,.doc,.docx,.ppt,.pptx,.txt,.md,.markdown">
+<input type="file" id="file-img" hidden accept="image/*">
+<input type="file" id="file-cover" hidden accept="image/*">
+<input type="file" id="file-project" hidden accept=".json,.hangwon">
+<div class="toast" id="toast" hidden></div>
+<div class="dragveil" id="dragveil" hidden><div>여기에 놓으면 원고에 더합니다</div></div>
+
+<script src="vendor/jszip.min.js?v=7"></script>
+<script src="js/parsers.js?v=7"></script>
+<script src="js/typeset.js?v=7"></script>
+<script src="js/sample.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+</body>
+</html>
